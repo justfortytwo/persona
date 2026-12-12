@@ -41,7 +41,7 @@ flow:
    **gitignored `.fortytwo/identity.json`** — the single source of truth.
 2. The CLI **renders** every `templates/**/*.tmpl` against
    `.fortytwo/identity.json`, replacing each token, and writes the result into
-   the user's **gitignored `context/`** (and `CLAUDE.md` at the project root).
+   the user's **gitignored `context/`** (and `CLAUDE.md`, or `AGENTS.md` on Codex, at the project root).
 3. Re-running `fortytwo init` re-renders managed templates and preserves existing
    captured files. `fortytwo update` reconciles machine-owned runtime assets only;
    it does not re-render context.
@@ -111,14 +111,15 @@ skill has `"outputs": { "codex": ".agents/skills/<name>/SKILL.md" }`. An
 installer that does not know `outputs` ignores it and keeps writing `output`.
 
 `templates/CLAUDE.md.tmpl` ends with the marker `<!-- Managed by fortytwo -->`,
-so the installer can tell a boot file it manages from one the owner wrote. The
-templates and skills name both runtimes (`CLAUDE.md` on Claude Code, `AGENTS.md`
-on Codex) rather than assuming one.
+so the installer can tell a boot file it manages from one the owner wrote. Where
+a template or skill names the boot file, it names both (`CLAUDE.md` on Claude
+Code, `AGENTS.md` on Codex).
 
 ### The `skills` list
 
 `skills` maps each file under `skills/` to its place in the project's
-`.claude/skills/` (Claude Code), or `.agents/skills/` on Codex via `outputs`. Two are Claude Code skills that the scheduler's built-in
+`.claude/skills/` (Claude Code). On Codex, `outputs` places them in
+`.agents/skills/`. Two are skills that the scheduler's built-in
 jobs call; the third runs when the owner asks for it:
 
 - **`daily-briefing`**: the morning rundown.
@@ -169,8 +170,8 @@ targets. The CLI reads it during `fortytwo doctor` and warns on a mismatch:
 
 Oneiros is internal background maintenance. Scheduler owns the daily
 `persona.oneiros` job (`17 3 * * *`, UTC); runner executes a separate tool-free
-session. The private prompt is bundled at `oneiros/prompt.md`. Nothing is installed
-in `.claude/agents`, no skill/MCP is registered, and no main-session context is added.
+session. The private prompt is bundled at `oneiros/prompt.md`. No agent definition is
+installed in the runtime's agents folder, no skill/MCP is registered, and no main-session context is added.
 
 Persona exports `initialize(root, head, stream?)`, `readCheckpoint(root, stream?)`,
 `hasWork(root, memory, transcript?)` and `refine({ root, memory, transcript?, worker })`.

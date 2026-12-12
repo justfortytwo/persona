@@ -10,7 +10,7 @@ manifest, a compat declaration, and an internal Oneiros consolidation library.
 The templates are consumed as data by the installer CLI (`@justfortytwo/installer`), which prompts
 for fields, stores answers in the user's gitignored `.fortytwo/identity.json`,
 and renders `templates/**/*.tmpl` into the user's gitignored `context/` and
-root `CLAUDE.md`.
+root `CLAUDE.md` (`AGENTS.md` on Codex).
 
 **Hard rule:** no real owner data ever lands here. Every owner-specific value
 must be a `{{placeholder}}` resolved on the user's machine at install time.
@@ -19,13 +19,13 @@ must be a `{{placeholder}}` resolved on the user's machine at install time.
 
 ```
 templates/
-  CLAUDE.md.tmpl               # root boot pointer (rendered to the user's CLAUDE.md)
+  CLAUDE.md.tmpl               # root boot pointer (rendered to the user's CLAUDE.md, AGENTS.md on Codex)
   context/
     INDEX.md.tmpl              # wake routine, boundaries, policy
     OWNER.md.tmpl, PROFILE.md.tmpl, SOUL.md.tmpl
     rules/APPROVED.md.tmpl, rules/PROPOSED.md.tmpl
     memory/*.md.tmpl           # memory corpus (INDEX + owner/domain files)
-skills/<name>/SKILL.md         # Claude Code skills: those the scheduler's built-in jobs call, plus the owner-invoked onboarding interview, which also fills empty persona fields by topic (copied, not rendered)
+skills/<name>/SKILL.md         # skills: those the scheduler's built-in jobs call, plus the owner-invoked onboarding interview, which also fills empty persona fields by topic (copied, not rendered)
 manifest.json                  # { version, manifestVersion, description, files[], skills[], fields[] }; files[] and skills[] entries may carry outputs: { codex: path }
 fortytwo.compat.json           # contract majors: memoryToolContract, policySchema
 src/                          # internal Oneiros policy, state and consolidation API
