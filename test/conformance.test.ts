@@ -54,6 +54,7 @@ interface ManifestField {
 interface PersonaFileEntry {
   template: string;
   output: string;
+  outputs?: Record<string, string>;
   mode: "managed" | "captured";
 }
 
@@ -67,6 +68,7 @@ interface Manifest {
 interface SkillEntry {
   source: string;
   output: string;
+  outputs?: Record<string, string>;
 }
 
 const SKILLS_DIR = join(ROOT, "skills");
@@ -280,5 +282,39 @@ describe("package entry exports", () => {
       expect(typeof (api as Record<string, unknown>)[name], name).toBe("function");
     }
     expect(typeof api.workerPrompt).toBe("string");
+  });
+});
+
+// Runtime neutrality: the boot file and skills land in different places on
+// Claude Code and on Codex. `output` stays the Claude path; `outputs` adds the
+// other runtimes, so an installer that predates `outputs` keeps working.
+describe("runtime-neutral outputs", () => {
+  const skillFiles = walk(SKILLS_DIR).filter((f) => f.endsWith(".md"));
+  const read = (rel: string) => readFileSync(join(ROOT, rel), "utf8");
+
+  it("names a Codex output for the boot file and for every skill", () => {
+    const boot = manifest.files?.find((f) => f.output === "CLAUDE.md");
+    expect(boot?.outputs).toEqual({ codex: "AGENTS.md" });
+    for (const s of manifest.skills ?? []) {
+      expect(s.outputs?.codex, s.source).toBe(
+        s.output.replace(/^\.claude\/skills\//, ".agents/skills/"),
+      );
+    }
+  });
+
+  it("marks the boot file as managed", () => {
+    expect(read("templates/CLAUDE.md.tmpl").trimEnd().endsWith("<!-- Managed by fortytwo -->")).toBe(true);
+  });
+
+  it("ships nothing that names a runtime-specific tool id or folder as the only option", () => {
+    for (const f of [...templateFiles, ...skillFiles, join(ROOT, "oneiros/prompt.md")]) {
+      const text = readFileSync(f, "utf8");
+      expect(text, f).not.toMatch(/mcp__/);
+      // CLAUDE.md / .claude may appear only on a line that also names the Codex counterpart.
+      for (const line of text.split("\n")) {
+        if (/CLAUDE\.md/.test(line)) expect(line, f).toMatch(/AGENTS\.md/);
+        if (/\.claude\//.test(line)) expect(line, f).toMatch(/Codex|\.agents\//);
+      }
+    }
   });
 });

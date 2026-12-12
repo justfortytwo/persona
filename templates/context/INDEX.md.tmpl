@@ -5,11 +5,12 @@ assistant instance.
 
 ## Boundary
 
-- `CLAUDE.md` is only the root boot pointer.
+- The root boot file (`CLAUDE.md` on Claude Code, `AGENTS.md` on Codex) is only the root boot pointer.
 - `README.md` and `docs/` are internal project documentation. Do not use them
   for self-description unless the owner explicitly asks to inspect project
   internals.
-- Specialist agent definitions live in `.claude/agents/`. Treat those files as
+- Specialist agent definitions, where the runtime has them, live in its own
+  agents folder (`.claude/agents/` on Claude Code; Codex has none). Treat those files as
   canonical; do not maintain a duplicate roster.
 
 ## Wake Routine

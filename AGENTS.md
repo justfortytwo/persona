@@ -26,7 +26,7 @@ templates/
     rules/APPROVED.md.tmpl, rules/PROPOSED.md.tmpl
     memory/*.md.tmpl           # memory corpus (INDEX + owner/domain files)
 skills/<name>/SKILL.md         # Claude Code skills: those the scheduler's built-in jobs call, plus the owner-invoked onboarding interview, which also fills empty persona fields by topic (copied, not rendered)
-manifest.json                  # { version, manifestVersion, description, files[], skills[], fields[] }
+manifest.json                  # { version, manifestVersion, description, files[], skills[], fields[] }; files[] and skills[] entries may carry outputs: { codex: path }
 fortytwo.compat.json           # contract majors: memoryToolContract, policySchema
 src/                          # internal Oneiros policy, state and consolidation API
 oneiros/prompt.md             # private isolated-worker instructions
@@ -64,7 +64,13 @@ Do not weaken these tests to make them pass; fix the templates or manifest.
    to `templates/`).
 5. Each `files` entry has `mode` `managed` or `captured`, and `output` equals
    `template` minus the trailing `.tmpl` (no `..` segments).
-6. No forbidden personal-data substrings in `templates/` or `manifest.json`
+6. Every `CLAUDE.md` entry and every skill carries a Codex `outputs` path
+   (`AGENTS.md`, `.agents/skills/<name>/SKILL.md`); `output` stays the Claude
+   path. `templates/CLAUDE.md.tmpl` ends with `<!-- Managed by fortytwo -->`.
+   Templates, skills and `oneiros/prompt.md` contain no `mcp__` tool id, and
+   `CLAUDE.md` / `.claude/` appear only on a line that also names `AGENTS.md`,
+   Codex or `.agents/`.
+7. No forbidden personal-data substrings in `templates/` or `manifest.json`
    (the list is `FORBIDDEN` in the test; README is exempt for author credit).
 
 ## Conventions and how-to

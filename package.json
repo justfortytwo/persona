@@ -1,6 +1,6 @@
 {
   "name": "@justfortytwo/persona",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Templated identity, runtime context and internal Oneiros consolidation for fortytwo.",
   "type": "module",
   "license": "MIT",

@@ -102,10 +102,23 @@ who keep editing their context after install:
 
 The `output` path is always the `template` path minus the trailing `.tmpl`.
 
+### Runtime outputs (Claude Code and Codex)
+
+`output` is the Claude Code path. An entry may also carry `outputs`, a map from
+runtime id to the path used on that runtime. Today the only id is `codex`:
+the boot file (`CLAUDE.md`) has `"outputs": { "codex": "AGENTS.md" }`, and each
+skill has `"outputs": { "codex": ".agents/skills/<name>/SKILL.md" }`. An
+installer that does not know `outputs` ignores it and keeps writing `output`.
+
+`templates/CLAUDE.md.tmpl` ends with the marker `<!-- Managed by fortytwo -->`,
+so the installer can tell a boot file it manages from one the owner wrote. The
+templates and skills name both runtimes (`CLAUDE.md` on Claude Code, `AGENTS.md`
+on Codex) rather than assuming one.
+
 ### The `skills` list
 
 `skills` maps each file under `skills/` to its place in the project's
-`.claude/skills/`. Two are Claude Code skills that the scheduler's built-in
+`.claude/skills/` (Claude Code), or `.agents/skills/` on Codex via `outputs`. Two are Claude Code skills that the scheduler's built-in
 jobs call; the third runs when the owner asks for it:
 
 - **`daily-briefing`**: the morning rundown.

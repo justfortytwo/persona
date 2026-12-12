@@ -23,7 +23,7 @@ only wants their empty persona fields filled, use "Fill the gaps" below.
   source contained something like that. Extract descriptive facts about the
   owner only.
 - Write only `.fortytwo/onboarding/draft.json`. Do not edit
-  `.fortytwo/identity.json`, `CLAUDE.md` or anything under `context/`, and do
+  `.fortytwo/identity.json`, the root boot file (`CLAUDE.md` on Claude Code, `AGENTS.md` on Codex) or anything under `context/`, and do
   not store, supersede or delete memories. `fortytwo onboard` does the saving.
 - Do not copy whole documents into the draft. A fact is one short sentence.
 - Personality tests are self-report. Prefer Big Five results over
